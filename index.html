@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ستائر لين | الموقع الشعبي، الخرطوم</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--cloth:#8e1b3a;--night:#102a33;--sun:#ffd27a;--paper:#f7fbfa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,Tahoma,sans-serif;background:var(--paper);color:var(--night);line-height:1.8}
+h1,h2{font-family:'Aref Ruqaa',serif;line-height:1.4}
+h1{font-size:clamp(3rem,13vw,7rem)}
+h2{font-size:2.1rem}
+.hero{position:relative;height:100vh;min-height:520px;overflow:hidden;background:linear-gradient(#ffe7b0,#f59e6c 70%,#7a3b4e);border-bottom:14px solid var(--night)}
+.window{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 14%;gap:.6rem}
+.window p{font-size:1.25rem;font-weight:700}
+.curtain{position:absolute;top:0;bottom:0;width:51%;background-color:var(--cloth);
+ background-image:repeating-linear-gradient(90deg,#0007 0,#0000 22px,#fff3 34px,#0000 46px,#0007 60px);
+ transition:transform 1.8s cubic-bezier(.7,0,.2,1),background-color .8s;animation:sway 6s ease-in-out infinite}
+.right{right:0;transform-origin:top right;border-radius:0 0 0 30px}
+.left{left:0;transform-origin:top left;border-radius:0 0 30px 0}
+.open .right{transform:translateX(80%)}
+.open .left{transform:translateX(-80%)}
+@keyframes sway{50%{filter:brightness(1.12)}}
+#pull{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:2;font:700 1rem Tajawal,sans-serif;background:var(--night);color:#fff;border:2px solid var(--sun);border-radius:30px;padding:.5rem 1.4rem;cursor:pointer}
+section{max-width:900px;margin:auto;padding:3.5rem 1.2rem}
+.btn{display:inline-block;margin-top:1rem;background:#0b7a43;color:#fff;font-weight:700;padding:.8rem 1.6rem;border-radius:40px 8px 40px 8px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:scale(1.06)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.2rem}
+.swatches button{flex:1 1 90px;height:150px;border:0;cursor:pointer;color:#fff;font:700 1rem Tajawal,sans-serif;border-radius:0 0 50% 50%/0 0 18px 18px;
+ background:repeating-linear-gradient(90deg,#0006 0,#0000 12px,#fff3 18px,#0006 30px),var(--c);transition:height .3s}
+.swatches button:hover,.swatches button.on{height:175px}
+.swatches button.on{text-decoration:underline}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:1.2rem}
+figure{cursor:zoom-in}
+figure img{display:block;width:100%;height:260px;object-fit:cover;border-radius:120px 120px 6px 6px;border:4px solid var(--night);background:var(--cloth)}
+figcaption{text-align:center;font-weight:700;margin-top:.3rem}
+.visit{text-align:center}
+footer{background:var(--night);color:var(--sun);text-align:center;padding:2rem 1rem 6rem}
+.float{position:fixed;bottom:18px;left:18px;z-index:5;background:#0b7a43;color:#fff;font-weight:700;border-radius:40px;padding:.8rem 1.2rem;box-shadow:0 4px 14px #0005;text-decoration:none;animation:ring 3s infinite}
+@keyframes ring{80%{transform:none}85%{transform:rotate(-10deg)}90%{transform:rotate(10deg)}95%{transform:rotate(-6deg)}}
+dialog{margin:auto;border:0;background:none;max-width:95vw}
+dialog img{max-width:95vw;max-height:85vh}
+dialog::backdrop{background:#000d}
+@media(max-width:520px){figure img{height:200px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="window">
+    <h1>ستائر لين</h1>
+    <p>بيتك يستاهل يتغطى بالسمح</p>
+    <a class="btn wa" data-msg="السلام عليكم، داير أسأل عن الستائر">راسلنا في الواتساب</a>
+  </div>
+  <div class="curtain right"></div>
+  <div class="curtain left"></div>
+  <button id="pull" type="button">اقفل الستارة</button>
+</header>
+
+<main>
+  <section>
+    <h2>اختار لونك وشوفو فوق</h2>
+    <p>اضغط على أي قماش، والستارة بتتغير طوالي.</p>
+    <div class="swatches">
+      <button style="--c:#8e1b3a" data-name="عنابي">عنابي</button>
+      <button style="--c:#0f5c63" data-name="أزرق نيلي">أزرق نيلي</button>
+      <button style="--c:#c98a0b" data-name="ذهبي">ذهبي</button>
+      <button style="--c:#4d6b3c" data-name="زيتوني">زيتوني</button>
+      <button style="--c:#5b3a78" data-name="بنفسجي">بنفسجي</button>
+    </div>
+    <a class="btn wa" id="ask" data-msg="السلام عليكم، عايز ستارة لونها عنابي">اسأل عن اللون دا</a>
+  </section>
+
+  <section>
+    <h2>ستائر وأقمشة</h2>
+    <p>اضغط الصورة عشان تكبرها.</p>
+    <div class="gallery">
+      <figure><img src="https://unsplash.com/photos/cHfC2DkB_e4/download?w=900" alt="ستارة حمراء"><figcaption>ألوان دافية للصالون</figcaption></figure>
+      <figure><img src="https://unsplash.com/photos/tdEAvDj5kko/download?w=900" alt="ستارة خفيفة على شباك"><figcaption>شيفون خفيف يدخل النور</figcaption></figure>
+      <figure><img src="https://unsplash.com/photos/mk6Mm6sUi2Q/download?w=900" alt="قماش ستائر فاتح"><figcaption>قماش فاتح ناعم</figcaption></figure>
+      <figure><img src="https://unsplash.com/photos/qhQkyuE6SR4/download?w=900" alt="ستائر منقوشة"><figcaption>نقشات للشبابيك</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="visit">
+    <h2>تعال زورنا</h2>
+    موقعنا السوق الشعبي الخرطوم نتشرف بزيارتكم الي محلنا المتواضع المحل بنور بيكم.</p>
+    <a class="btn wa" data-msg="السلام عليكم، رسلوا لي وصف المحل">اطلب وصف المحل</a>
+  </section>
+</main>
+
+<footer>ستائر لين، الموقع الشعبي، الخرطوم</footer>
+<a class="float wa" data-msg="السلام عليكم" aria-label="واتساب">واتساب</a>
+<dialog id="zoom"><img alt=""></dialog>
+<script>
+// غير الرقم دا لي رقم واتساب المحل (بدون + وبدون صفر البداية)
+const PHONE = "249907836426";
+
+const setLink = a => {
+  a.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(a.dataset.msg)}`;
+  a.target = "_blank";
+};
+document.querySelectorAll(".wa").forEach(setLink);
+
+const hero = document.querySelector(".hero");
+const pull = document.getElementById("pull");
+function toggle(open) {
+  hero.classList.toggle("open", open);
+  pull.textContent = open ? "اقفل الستارة" : "افتح الستارة";
+}
+setTimeout(() => toggle(true), 900);
+pull.onclick = () => toggle(!hero.classList.contains("open"));
+
+document.querySelectorAll(".swatches button").forEach(b => {
+  b.onclick = () => {
+    document.querySelector(".swatches .on")?.classList.remove("on");
+    b.classList.add("on");
+    document.documentElement.style.setProperty("--cloth", b.style.getPropertyValue("--c"));
+    const ask = document.getElementById("ask");
+    ask.dataset.msg = `السلام عليكم، عايز ستارة لونها ${b.dataset.name}`;
+    setLink(ask);
+  };
+});
+
+const zoom = document.getElementById("zoom");
+document.querySelectorAll("figure img").forEach(img => {
+  img.onclick = () => { zoom.querySelector("img").src = img.src; zoom.showModal(); };
+});
+zoom.onclick = () => zoom.close();
+</script>
+</body>
+</html>
+
